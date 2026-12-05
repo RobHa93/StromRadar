@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/instrument-sans';
+
+/*
+ * Design tokens. Base palette shared with ChargeRadar (paper, ink, petrol);
+ * amber is the energy accent. Radius system: inputs/buttons 12px, panels 16-24px, chips full.
+ */
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f6f8f8;
+  --color-surface: #ffffff;
+  --color-ink: #1b2a30;
+  --color-ink-muted: #4d5d64;
+  --color-line: #d5dee1;
+  --color-petrol: #0e5e6f;
+  --color-petrol-dark: #0a4654;
+  --color-petrol-tint: #e3eef0;
+  --color-amber: #d98a1c;
+  --color-amber-dark: #8a5208;
+  --color-amber-tint: #fbf1e1;
+  --color-danger: #b83228;
+  --color-positive: #1e7f46;
+
+  /* Choropleth: cheaper than the Swiss median in teal, more expensive in amber/orange. */
+  --color-scale-0: #1d6a73;
+  --color-scale-1: #7db3ae;
+  --color-scale-2: #e4e4e0;
+  --color-scale-3: #efb15a;
+  --color-scale-4: #c45f1c;
+  --color-scale-none: #aab5b9;
+
+  /* Price components, same order everywhere (validated with the dataviz palette checker). */
+  --color-part-energy: #00769a;
+  --color-part-gridusage: #45b8d6;
+  --color-part-meteringrate: #7d5bb5;
+  --color-part-charge: #c26a00;
+  --color-part-aidfee: #e8a838;
+
+  --text-display: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.025em;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Prices line up in tables and lists. */
+  body {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-petrol);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Deliberately outside @layer: leaflet.css is unlayered and would otherwise win. */
+/* Mobile: the search field floats over the top of the map. */
+@media (width < 64rem) {
+  /* Higher specificity than leaflet.css, which loads later with the map chunk. */
+  .leaflet-container .leaflet-top {
+    top: 4.25rem;
+  }
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+}
+.leaflet-tooltip.sr-tooltip {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  box-shadow: 0 6px 20px rgb(27 42 48 / 0.12);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.leaflet-tooltip.sr-tooltip::before {
+  display: none;
+}
